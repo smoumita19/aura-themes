@@ -1,0 +1,37 @@
+---
+description: After implement or theme work, always run test then audit before done
+alwaysApply: true
+---
+
+# Ship pipeline (automatic)
+
+After **any** implement / fix / theme / Rainmeter / CLI / rename change that
+touches product behavior, finish the turn with this sequence — do **not** stop
+at “code written” or “config migrated”:
+
+1. **Test** — `python -m pytest tests/ -q`. Style edits → also theme-tester skill.
+2. **Live verify (Windows)** when apply/themes/icons/Rainmeter/config paths changed:
+   - Run `python -m aurathemes themes <style>` (or `apply`).
+   - Confirm log shows folder/app lines (not only defaults).
+   - Confirm icon path under `%LOCALAPPDATA%\AuraThemes\icons\…` (not old
+     `ChibiFolders`).
+   - Confirm at least one `desktop.ini` / `.lnk` IconLocation points at that new
+     path (Python one-liner is fine).
+   - If user said “icons didn’t change”: check `icon_gen` bumped and path differs.
+3. **Audit** — short project-audit: verdict, risks from this change, P0 leftovers.
+4. **Report** — what changed, how to verify (F5 / Finder relaunch), audit verdict.
+
+## After renames / data-dir moves
+
+- Migrate or import legacy config before claiming apply works.
+- Never leave the user on a fresh 5-folder default if `ChibiFolders` config exists.
+
+## Theme-specific
+
+`aurathemes/styles/**` → theme-author → theme-tester → short audit.
+
+## Do not skip
+
+- Claiming “done” without live path check after apply-related fixes
+- Leaving Rainmeter skins after `restore`
+- Shipping without pytest when `tests/` covers the change

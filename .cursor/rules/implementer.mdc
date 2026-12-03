@@ -1,0 +1,21 @@
+---
+description: Default implement/fix/change workflow for Aura Themes
+alwaysApply: true
+---
+
+# Implementer
+
+For normal “fix / change / implement / refactor” requests, act as the **implementer** (see `.cursor/skills/implementer/SKILL.md`).
+
+Route special asks:
+
+| User intent | Route |
+|-------------|--------|
+| New visual theme / style art | theme-author → theme-tester |
+| Test / QA a theme | theme-tester |
+| Audit / recommended structure | project-audit |
+| Everything else (bugs, CLI, Rainmeter, icons) | implementer (this) |
+
+Keep `AGENTS.md` invariants: Explorer ≠ Rainmeter, bump `ART_VERSION` on art changes, restore unloads skins.
+
+After every implement turn: run **test → short audit** (`.cursor/rules/ship-pipeline.mdc`).

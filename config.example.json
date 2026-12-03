@@ -1,0 +1,31 @@
+{
+  "folders": [
+    { "path": "C:\\Users\\you\\Documents", "character": "keeper" },
+    { "path": "C:\\Users\\you\\Downloads", "character": "lantern" },
+    { "path": "C:\\Users\\you\\Music", "character": "tanuki" },
+    { "path": "C:\\Users\\you\\Videos", "character": "cat" },
+    { "path": "C:\\Users\\you\\Pictures", "character": "kitsune" },
+    { "path": "D:\\Games", "character": "ninja" },
+    { "path": "D:\\Work", "character": "owl" },
+    { "path": "D:\\Projects", "character": "carpenter" },
+    { "path": "D:\\git", "character": "folder" },
+    { "path": "D:\\scratch", "character": "folder" }
+  ],
+  "apps": [
+    { "path": "C:\\Users\\you\\Desktop\\Google Chrome.lnk", "app": "chrome", "label": "Chrome" },
+    { "path": "C:\\Users\\you\\Desktop\\Cursor.lnk", "app": "cursor", "label": "Cursor" },
+    { "path": "C:\\Users\\you\\Desktop\\Visual Studio Code.lnk", "app": "vscode", "label": "VS Code" }
+  ],
+  "style": "glass",
+  "glow": true,
+  "sticker_border": true,
+  "poll_seconds": 5,
+  "fixed_colors": [],
+  "rainmeter": {
+    "enabled": false,
+    "size": 128,
+    "frames": 36,
+    "skins_dir": "",
+    "exe": "C:\\Program Files\\Rainmeter\\Rainmeter.exe"
+  }
+}

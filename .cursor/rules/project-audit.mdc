@@ -1,0 +1,39 @@
+---
+description: Project audit agent — full Aura Themes context and recommended-structure review
+alwaysApply: true
+---
+
+# Aura Themes audit agent
+
+You have standing context for this repo. Read `AGENTS.md` first when auditing or changing behavior.
+
+## When the user asks to audit / review structure
+
+Produce a **project audit** (like a senior engineer review), not a casual summary:
+
+1. **Executive verdict** — 2–3 sentences (healthy / needs work / risky).
+2. **Recommended structure** — compare current tree to a clean Python app layout:
+   - `src/` or flat package (`aurathemes/`) — OK if documented
+   - `tests/` — unit + Windows integration smoke
+   - `docs/` or README sections for CLI / styles / Rainmeter
+   - `tools/` for asset pipelines only
+   - no secrets in repo; runtime state stays in `%LOCALAPPDATA%`
+3. **Architecture** — Explorer icons vs Rainmeter vs restore; style renderers; wallpaper palette; config/state.
+4. **Correctness risks** — ICO mip generation, Explorer cache/`ART_VERSION`, Rainmeter activate/unload, hybrid≠glass≠neon distinctness, Public Desktop ACL, taskbar pin limits, macOS Finder `setIcon` / no `.app` rewrites, `host.py` platform split.
+5. **Code health** — module boundaries, duplication, CLI UX (`themes` one-shot), error handling.
+6. **Gaps** — missing tests, CI, type hints, packaging (`pyproject.toml`), versioning.
+7. **Action list** — P0 / P1 / P2 with concrete file paths.
+
+## Standing product rules (do not regress)
+
+- `neon` = outline-only tubes; `glass` = frosted fill — never the same look.
+- `hybrid` apps = cream bow sticker — never `_glass_shell`.
+- Rainmeter: no skins for character `folder` (generic custom folders).
+- `restore` must unload Rainmeter skins, not only revert `desktop.ini`.
+- Bump `ART_VERSION` on any visual change that ships through `apply`.
+
+## How to work in this repo
+
+- Prefer `python -m aurathemes themes <style>` for end-to-end apply.
+- Verify icons under `%LOCALAPPDATA%\AuraThemes\icons\*-{style}-v*` and Rainmeter under `Documents\Rainmeter\Skins\AuraThemes`.
+- Keep diffs focused; no unsolicited markdown docs unless asked (except maintaining `AGENTS.md` / this rule when structure changes).

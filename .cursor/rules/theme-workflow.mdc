@@ -1,0 +1,17 @@
+---
+description: Theme author → theme tester workflow for new visual styles
+alwaysApply: false
+globs: aurathemes/styles/**/*
+---
+
+# Theme workflow
+
+When editing or adding styles under `aurathemes/styles/`:
+
+1. Prefer the **theme-author** skill to implement.
+2. Prefer the **theme-tester** skill to validate before telling the user it is done.
+3. Follow `docs/THEME_DEV.md` structure (`styles/{id}.py` + registry).
+4. Bump `ART_VERSION` on visual changes.
+5. Keep neon outline-only and glass frosted-fill distinct.
+6. Finish with a short **project-audit** (ship-pipeline) — never mark a theme
+   done on “code written” alone.

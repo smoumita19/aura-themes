@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+aurathemes/assets/characters/*.jpg
+_*.png
+previews/
+aura-preview.png
+aura-preview.gif
+.pytest_cache/

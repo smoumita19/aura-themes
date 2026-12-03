@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-themes"
+version = "0.6.0"
+description = "Wallpaper-aware desktop icon themes for Windows and macOS (folders, apps, optional Rainmeter dock)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["Pillow>=10.1"]
+keywords = ["windows", "macos", "icons", "folders", "wallpaper", "themes", "rainmeter", "desktop"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Desktop Environment",
+]
+
+[project.scripts]
+aurathemes = "aurathemes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aurathemes*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
